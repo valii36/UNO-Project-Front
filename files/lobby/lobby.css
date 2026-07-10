@@ -1,0 +1,169 @@
+/* ==========================================================================
+   LOBBY PAGE
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 16px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  transition: border-color var(--fast);
+}
+.search-input:focus-within { border-color: var(--accent); }
+.search-input svg { width: 17px; height: 17px; color: var(--text-dim); }
+.search-input input { flex: 1; font-size: 14px; }
+.search-input input::placeholder { color: var(--text-dim); }
+
+.filter-chip {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color var(--fast), color var(--fast);
+}
+.filter-chip:hover { color: var(--text); }
+.filter-chip.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.filter-chip svg { width: 15px; height: 15px; }
+
+/* ---- Room cards ---- */
+.room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.room-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: transform var(--fast), border-color var(--fast), box-shadow var(--fast);
+}
+.room-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.room-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.room-card h4 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.room-card h4 svg { width: 13px; height: 13px; color: var(--text-dim); }
+.room-card .room-host { font-size: 12px; color: var(--text-dim); }
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.status-pill::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.status-pill.waiting { background: rgba(76,175,80,0.13); color: var(--success); }
+.status-pill.waiting::before { background: var(--success); }
+.status-pill.playing { background: rgba(255,213,79,0.13); color: var(--secondary); }
+.status-pill.playing::before { background: var(--secondary); }
+.status-pill.full { background: rgba(255,82,82,0.13); color: var(--error); }
+.status-pill.full::before { background: var(--error); }
+
+.room-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.room-meta-row span { display: flex; align-items: center; gap: 5px; }
+.room-meta-row svg { width: 14px; height: 14px; color: var(--text-dim); }
+
+.player-avatars {
+  display: flex;
+  margin-bottom: 16px;
+}
+.player-avatars .mini-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  border: 2px solid var(--card);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #121212;
+  margin-left: -8px;
+}
+.player-avatars .mini-avatar:first-child { margin-left: 0; }
+.player-avatars .mini-avatar.empty {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-dim);
+  border-style: dashed;
+}
+
+.room-card-footer { display: flex; gap: 10px; }
+.room-card-footer .btn { flex: 1; height: 42px; font-size: 13.5px; }
+
+.ping-tag {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--success);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ping-tag svg { width: 12px; height: 12px; }
+.ping-tag.medium { color: var(--warning); }
+.ping-tag.high { color: var(--error); }
+
+@media (max-width: 1180px) {
+  .room-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 760px) {
+  .room-grid { grid-template-columns: 1fr; }
+  .filter-bar { gap: 8px; }
+  .filter-chip { padding: 0 12px; font-size: 12.5px; }
+}

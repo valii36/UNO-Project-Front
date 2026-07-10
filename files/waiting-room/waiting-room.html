@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gözləmə otağı — UNO Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="../base.css" />
+  <link rel="stylesheet" href="..//modal.css" />
+  <link rel="stylesheet" href="../waiting-room/waiting-room.css" />
+</head>
+<body class="waiting-page">
+
+  <header class="waiting-topbar">
+    <div class="brand-mark">
+      <span class="logo-chip">U</span>
+      <span class="logo-text">UNO Arena</span>
+    </div>
+
+    <div class="room-code-chip">
+      <span class="label">OTAQ KODU</span>
+      <span class="code" id="roomCode">7F3K9P</span>
+      <button id="copyCodeBtn" aria-label="Kodu kopyala">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      </button>
+    </div>
+
+    <button class="btn-leave" id="leaveRoomBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Otaqdan çıx
+    </button>
+  </header>
+
+  <div class="waiting-body">
+    <section>
+      <div class="waiting-heading">
+        <h2>Cümə gecəsi UNO</h2>
+        <span>3/4 oyunçu · Klassik rejim</span>
+      </div>
+
+      <div class="player-list" id="playerList">
+        <!-- Populated by waiting-room.js -->
+      </div>
+
+      <div class="waiting-actions">
+        <button class="btn btn-ghost" id="readyToggleBtn">Hazıram</button>
+        <button class="btn btn-primary" id="startGameBtn" disabled>Oyunu başlat</button>
+      </div>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-header">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        Otaq söhbəti
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <!-- Populated by waiting-room.js -->
+      </div>
+      <div class="chat-input-row">
+        <input type="text" id="chatInput" placeholder="Mesaj yaz..." maxlength="200" />
+        <button id="sendChatBtn" aria-label="Göndər">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <script src="../waiting-room/waiting-room.js"></script>
+</body>
+</html>

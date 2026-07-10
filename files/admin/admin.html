@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNO Multiplayer - Admin Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../base.css">
+    <link rel="stylesheet" href="../admin/admin.css">
+</head>
+<body>
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo-text">UNO<span>Admin</span></h2>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-target="dashboard">
+                    <span class="icon">📊</span>
+                    <span>Dashboard</span>
+                </li>
+                <li data-target="users">
+                    <span class="icon">👥</span>
+                    <span>User Management</span>
+                </li>
+                <li data-target="rooms">
+                    <span class="icon">🎮</span>
+                    <span>Active Rooms</span>
+                </li>
+                <li data-target="settings">
+                    <span class="icon">⚙️</span>
+                    <span>System Settings</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <button class="btn-logout" id="logoutBtn">
+                    <span class="icon">🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <input type="text" placeholder="Search users, rooms, logs...">
+                </div>
+                <div class="admin-profile">
+                    <div class="notification-bell">
+                        🔔 <span class="badge">3</span>
+                    </div>
+                    <div class="profile-info">
+                        <span class="admin-name">Vəli</span>
+                        <span class="admin-role">Super Admin</span>
+                    </div>
+                    <div class="avatar">V</div>
+                </div>
+            </header>
+
+            <section id="dashboard" class="content-section active-section">
+                <div class="section-header">
+                    <h1>System Overview</h1>
+                    <p class="subtitle">Real-time statistics and server status.</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--accent);">👥</div>
+                        <div class="stat-details">
+                            <h3>Total Players</h3>
+                            <p class="stat-number">1,248</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: var(--secondary);">🎮</div>
+                        <div class="stat-details">
+                            <h3>Active Matches</h3>
+                            <p class="stat-number" id="dashActiveMatches">42</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="color: #4CAF50;">⚡</div>
+                        <div class="stat-details">
+                            <h3>Server Load</h3>
+                            <p class="stat-number">28%</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users" class="content-section">
+                <div class="section-header">
+                    <h1>User Management</h1>
+                    <p class="subtitle">Manage player accounts, bans, and roles.</p>
+                </div>
+                <div class="data-table-container">
+                    <div class="table-header">
+                        <div class="table-filters">
+                            <input type="text" placeholder="Search by username..." class="filter-input">
+                            <select class="filter-select">
+                                <option value="all">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="banned">Banned</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" style="padding: 8px 16px; width: auto;">+ Add User</button>
+                    </div>
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Win Rate</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="rooms" class="content-section">
+                <div class="section-header">
+                    <h1>Active Rooms</h1>
+                    <p class="subtitle">Monitor ongoing matches and waiting lobbies.</p>
+                </div>
+                <div class="rooms-grid" id="roomsGridContainer">
+                    </div>
+            </section>
+
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h1>System Settings</h1>
+                    <p class="subtitle">Configure game server and platform rules.</p>
+                </div>
+                <div class="settings-container">
+                    <div class="settings-group glass-panel">
+                        <h3>Server Configuration</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Maintenance Mode</h4>
+                                <p>Prevent new logins and room creation.</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Max Players Per Room</h4>
+                                <p>Default maximum players allowed in a single match.</p>
+                            </div>
+                            <input type="number" class="setting-input" value="4" min="2" max="10">
+                        </div>
+
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Turn Time Limit (Seconds)</h4>
+                                <p>How long a player has to play a card.</p>
+                            </div>
+                            <input type="number" class="setting-input" value="15" min="5" max="60">
+                        </div>
+                        
+                        <button class="btn-primary" style="margin-top: 20px; width: auto; padding: 10px 24px;">Save Settings</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../admin/admin.js"></script>
+</body>
+</html>

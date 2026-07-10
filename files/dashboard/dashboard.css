@@ -1,0 +1,214 @@
+/* ==========================================================================
+   DASHBOARD PAGE
+   ========================================================================== */
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.action-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+  transition: transform var(--base-speed), box-shadow var(--base-speed);
+  cursor: pointer;
+}
+.action-card:hover { transform: translateY(-3px); }
+
+.action-card.primary {
+  background: linear-gradient(135deg, var(--accent), #C62F00);
+  box-shadow: 0 14px 34px rgba(255, 61, 0, 0.28);
+}
+.action-card.secondary {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+}
+.action-card.secondary:hover { border-color: var(--secondary); }
+
+.action-card .icon-circle {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: auto;
+}
+.action-card.primary .icon-circle { background: rgba(255,255,255,0.18); }
+.action-card.secondary .icon-circle { background: var(--secondary-soft); color: var(--secondary); }
+.action-card .icon-circle svg { width: 21px; height: 21px; }
+.action-card.primary .icon-circle svg { color: #fff; }
+
+.action-card h3 { font-size: 18px; margin-bottom: 4px; }
+.action-card.primary p { color: rgba(255,255,255,0.85); font-size: 13px; }
+.action-card.secondary p { color: var(--text-muted); font-size: 13px; }
+
+.action-card::after {
+  content: '';
+  position: absolute;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+  top: -60px; right: -60px;
+}
+.action-card.secondary::after { display: none; }
+
+/* ---- Stat grid ---- */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  transition: border-color var(--fast), transform var(--fast);
+}
+.stat-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+
+.stat-card .stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.stat-card .stat-icon {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+.stat-card .stat-icon svg { width: 16px; height: 16px; }
+.stat-card .stat-icon.accent { background: var(--accent-soft); color: var(--accent); }
+.stat-card .stat-icon.secondary { background: var(--secondary-soft); color: var(--secondary); }
+.stat-card .stat-icon.success { background: rgba(76,175,80,0.14); color: var(--success); }
+.stat-card .stat-icon.muted { background: rgba(255,255,255,0.06); color: var(--text-muted); }
+
+.stat-card .delta {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+.delta.up { color: var(--success); background: rgba(76,175,80,0.12); }
+.delta.down { color: var(--error); background: rgba(255,82,82,0.12); }
+
+.stat-card .stat-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.stat-card .stat-label { font-size: 12.5px; color: var(--text-dim); }
+
+/* ---- Two-column lower area ---- */
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.panel-header h3 { font-size: 16.5px; }
+.panel-header a { font-size: 12.5px; color: var(--secondary); font-weight: 600; }
+.panel-header a:hover { text-decoration: underline; }
+
+/* ---- Recent games list ---- */
+.game-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--border);
+}
+.game-row:last-child { border-bottom: none; }
+
+.game-row .result-chip {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.result-chip.win { background: rgba(76,175,80,0.15); color: var(--success); }
+.result-chip.loss { background: rgba(255,82,82,0.15); color: var(--error); }
+
+.game-row .game-meta { flex: 1; min-width: 0; }
+.game-row .game-meta .mode { font-size: 14px; font-weight: 600; }
+.game-row .game-meta .time { font-size: 12px; color: var(--text-dim); }
+.game-row .game-score { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--text-muted); }
+
+/* ---- Rank widget ---- */
+.rank-widget { text-align: center; }
+.rank-badge {
+  width: 92px; height: 92px;
+  margin: 4px auto 14px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0% 72%, rgba(255,255,255,0.08) 72% 100%);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.rank-badge::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  background: var(--card);
+}
+.rank-badge span {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--secondary);
+}
+.rank-widget .rank-name { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+.rank-widget .rank-sub { font-size: 12.5px; color: var(--text-muted); margin-bottom: 18px; }
+
+.rank-progress-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(255,255,255,0.06);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+.rank-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--accent), var(--secondary));
+  width: 68%;
+}
+.rank-widget .rank-progress-label { font-size: 11.5px; color: var(--text-dim); }
+
+@media (max-width: 1180px) {
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .dash-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .quick-actions { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat-card { padding: 16px; }
+  .stat-card .stat-value { font-size: 23px; }
+}

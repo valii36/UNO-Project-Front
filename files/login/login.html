@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daxil ol — UNO Arena</title>
+  <meta name="description" content="UNO Arena hesabınıza daxil olun və real vaxt rejimində oyunlara qoşulun." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="../base.css" />
+  <link rel="stylesheet" href="../login/login.css" />
+</head>
+<body class="login-page">
+
+  <!-- Ambient animated background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Left: Brand / illustration panel -->
+  <section class="brand-panel">
+    <div class="brand-mark">
+      <span class="logo-chip">U</span>
+      <span class="logo-text">UNO Arena</span>
+    </div>
+
+    <div class="brand-copy">
+      <h1>Növbə sənindir.<br /><span>Otaq qur, kart at,</span> qələbəni elan et.</h1>
+      <p>Dostlarınla real vaxt rejimində UNO oyna — gecikmə yoxdur, fəndlər var. Hesabına daxil ol və masaya otur.</p>
+    </div>
+
+    <!-- Signature illustration: animated UNO card stack -->
+    <div class="card-stack" aria-hidden="true">
+      <div class="uno-card c-blue card-1"><span class="glyph">7</span></div>
+      <div class="uno-card c-green card-2"><span class="glyph">+2</span></div>
+      <div class="uno-card c-yellow card-3"><span class="glyph">5</span></div>
+      <div class="uno-card card-4"><span class="glyph">UNO</span></div>
+    </div>
+
+    <div class="brand-footnote">
+      <div>
+        <strong>12,400+</strong>
+        Aktiv oyunçu
+      </div>
+      <div>
+        <strong>3,2K</strong>
+        Canlı otaq / gün
+      </div>
+      <div>
+        <strong>%99.9</strong>
+        Server stabilliyi
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: Login form panel -->
+  <section class="auth-panel">
+    <div class="auth-card">
+      <h2>Yenidən xoş gəldin</h2>
+      <p class="auth-subtitle">Hesabına daxil ol və oyuna davam et.</p>
+
+      <!-- Error banner (hidden by default, toggled via JS) -->
+      <div class="form-banner" id="formBanner" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+        <span id="formBannerText">E-poçt və ya şifrə yanlışdır.</span>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label for="email">E-poçt</label>
+          <div class="input-wrap" id="emailWrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4V4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            <input type="email" id="email" name="email" placeholder="adin@example.com" autocomplete="email" required />
+          </div>
+          <div class="field-error" id="emailError">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+            <span>Düzgün e-poçt ünvanı daxil et.</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="password">Şifrə</label>
+          <div class="input-wrap" id="passwordWrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required minlength="6" />
+            <button type="button" class="toggle-visibility" id="togglePassword" aria-label="Şifrəni göstər">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="field-error" id="passwordError">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+            <span>Şifrə ən azı 6 simvol olmalıdır.</span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <label class="checkbox-control">
+            <input type="checkbox" id="rememberMe" />
+            <span class="box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            Məni yadda saxla
+          </label>
+          <a href="#" class="link-muted" id="forgotPasswordLink">Şifrəni unutmusan?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+          <span class="btn-label">Daxil ol</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div class="divider">və ya</div>
+
+      <div class="social-row">
+        <button type="button" class="btn btn-social">
+          <svg viewBox="0 0 24 24"><path fill="#fff" d="M21.35 11.1h-9.17v2.92h5.4c-.23 1.4-1.66 4.1-5.4 4.1a5.9 5.9 0 1 1 0-11.8c1.7 0 2.84.7 3.5 1.3l2.4-2.3C16.7 3.9 14.6 3 12.18 3 6.9 3 2.7 7.2 2.7 12.5s4.2 9.5 9.48 9.5c5.47 0 9.1-3.8 9.1-9.2 0-.62-.07-1.1-.13-1.7z"/></svg>
+          Google
+        </button>
+        <button type="button" class="btn btn-social">
+          <svg viewBox="0 0 24 24"><path fill="#fff" d="M13.5 21v-7.2h2.4l.46-2.8h-2.86V9.1c0-.77.3-1.4 1.5-1.4h1.46V5.2c-.26-.03-1.13-.1-2.15-.1-2.18 0-3.67 1.33-3.67 3.77V11h-2.4v2.8h2.4V21h2.86z"/></svg>
+          Facebook
+        </button>
+      </div>
+
+      <p class="auth-switch">Hesabın yoxdur? <a href="register.html">Qeydiyyatdan keç</a></p>
+    </div>
+  </section>
+
+  <script src="../login/login.js"></script>
+</body>
+</html>

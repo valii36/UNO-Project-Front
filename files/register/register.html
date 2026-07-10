@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qeydiyyat — UNO Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="../base.css" />
+  <link rel="stylesheet" href="../login/login.css" />
+  <link rel="stylesheet" href="../register/register.css" />
+</head>
+<body class="login-page">
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <section class="brand-panel">
+    <div class="brand-mark">
+      <span class="logo-chip">U</span>
+      <span class="logo-text">UNO Arena</span>
+    </div>
+
+    <div class="brand-copy">
+      <h1>Masaya <span>bir kart</span><br />qədər yaxınsan.</h1>
+      <p>Hesab yarat, profilini fərdiləşdir və saniyələr içində ilk otağına qoşul. Heç bir yükləmə tələb olunmur.</p>
+    </div>
+
+    <div class="card-stack" aria-hidden="true">
+      <div class="uno-card c-blue card-1"><span class="glyph">7</span></div>
+      <div class="uno-card c-green card-2"><span class="glyph">+2</span></div>
+      <div class="uno-card c-yellow card-3"><span class="glyph">5</span></div>
+      <div class="uno-card card-4"><span class="glyph">UNO</span></div>
+    </div>
+
+    <div class="brand-footnote">
+      <div><strong>12,400+</strong>Aktiv oyunçu</div>
+      <div><strong>3,2K</strong>Canlı otaq / gün</div>
+      <div><strong>%99.9</strong>Server stabilliyi</div>
+    </div>
+  </section>
+
+  <section class="auth-panel">
+    <div class="auth-card register-card">
+      <h2>Hesab yarat</h2>
+      <p class="auth-subtitle">Bir dəqiqədən az vaxt aparır.</p>
+
+      <div class="form-banner" id="formBanner" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+        <span id="formBannerText">Bu e-poçt artıq istifadə olunur.</span>
+      </div>
+
+      <form id="registerForm" novalidate>
+
+        <!-- Avatar upload -->
+        <div class="avatar-upload">
+          <div class="avatar-preview" id="avatarPreview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+          </div>
+          <div class="avatar-upload-info">
+            <p>Profil şəkli (istəyə bağlı)</p>
+            <div class="avatar-upload-actions">
+              <button type="button" class="btn-tiny" id="avatarUploadBtn">Şəkil yüklə</button>
+              <button type="button" class="btn-tiny danger" id="avatarRemoveBtn" style="display:none;">Sil</button>
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" class="visually-hidden" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="username">İstifadəçi adı</label>
+          <div class="input-wrap" id="usernameWrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+            <input type="text" id="username" name="username" placeholder="oyunçu_adı" autocomplete="username" required minlength="3" />
+          </div>
+          <div class="field-error" id="usernameError">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+            <span>İstifadəçi adı ən azı 3 simvol olmalıdır.</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="regEmail">E-poçt</label>
+          <div class="input-wrap" id="regEmailWrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4V4z"/><path d="M22 6l-10 7L2 6"/></svg>
+            <input type="email" id="regEmail" name="email" placeholder="adin@example.com" autocomplete="email" required />
+          </div>
+          <div class="field-error" id="regEmailError">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+            <span>Düzgün e-poçt ünvanı daxil et.</span>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="regPassword">Şifrə</label>
+          <div class="input-wrap" id="regPasswordWrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input type="password" id="regPassword" name="password" placeholder="••••••••" autocomplete="new-password" required minlength="6" />
+            <button type="button" class="toggle-visibility" id="toggleRegPassword" aria-label="Şifrəni göstər">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div class="strength-meter" id="strengthMeter">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel"></span>
+        </div>
+
+        <div class="field-group">
+          <label for="confirmPassword">Şifrəni təsdiqlə</label>
+          <div class="input-wrap" id="confirmWrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" autocomplete="new-password" required />
+          </div>
+          <div class="field-error" id="confirmError">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.01"/></svg>
+            <span>Şifrələr uyğun gəlmir.</span>
+          </div>
+        </div>
+
+        <div class="terms-row">
+          <label class="checkbox-control">
+            <input type="checkbox" id="agreeTerms" required />
+            <span class="box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span><a href="#">Xidmət şərtləri</a> və <a href="#">Məxfilik siyasəti</a> ilə razıyam.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-submit" id="registerSubmitBtn">
+          <span class="btn-label">Hesab yarat</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="auth-switch">Artıq hesabın var? <a href="login.html">Daxil ol</a></p>
+    </div>
+  </section>
+
+  <script src="../register/register.js"></script>
+</body>
+</html>

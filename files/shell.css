@@ -1,0 +1,320 @@
+/* ==========================================================================
+   APP SHELL — shared sidebar + topbar for authenticated pages
+   Used by: dashboard, lobby, profile, leaderboard, settings
+   ========================================================================== */
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  z-index: 50;
+}
+
+.sidebar .brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 32px;
+}
+.sidebar .logo-chip {
+  width: 34px; height: 34px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #121212;
+  flex-shrink: 0;
+}
+.sidebar .logo-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.nav-group {
+  margin-bottom: 6px;
+}
+.nav-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--text-dim);
+  padding: 0 12px;
+  margin: 18px 0 8px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 2px;
+  transition: background var(--fast), color var(--fast);
+  position: relative;
+}
+.nav-link svg { width: 19px; height: 19px; flex-shrink: 0; }
+.nav-link:hover { background: rgba(255,255,255,0.05); color: var(--text); }
+.nav-link.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  width: 3px;
+  height: 18px;
+  background: var(--accent);
+  border-radius: var(--radius-pill);
+}
+.nav-link .count {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--secondary);
+  color: #121212;
+  padding: 1px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  margin-bottom: 4px;
+  transition: background var(--fast);
+}
+.sidebar-user:hover { background: rgba(255,255,255,0.05); }
+.sidebar-user .avatar {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--secondary));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: #121212;
+  flex-shrink: 0;
+}
+.sidebar-user .name { font-size: 13.5px; font-weight: 600; }
+.sidebar-user .tag { font-size: 11.5px; color: var(--text-dim); }
+
+.btn-logout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  width: 100%;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background var(--fast), color var(--fast);
+}
+.btn-logout:hover { background: rgba(255, 82, 82, 0.1); color: var(--error); }
+.btn-logout svg { width: 19px; height: 19px; }
+
+.mobile-nav-toggle {
+  display: none;
+  position: fixed;
+  top: 16px; left: 16px;
+  z-index: 60;
+  width: 42px; height: 42px;
+  border-radius: var(--radius-md);
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  align-items: center;
+  justify-content: center;
+}
+.mobile-nav-toggle svg { width: 20px; height: 20px; }
+
+/* ---- Main content area ---- */
+.main-area {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(18, 18, 18, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 30;
+}
+
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  padding: 0 16px;
+  height: 40px;
+  width: 320px;
+  max-width: 100%;
+  transition: border-color var(--fast);
+}
+.topbar-search:focus-within { border-color: var(--accent); }
+.topbar-search svg { width: 16px; height: 16px; color: var(--text-dim); flex-shrink: 0; }
+.topbar-search input { flex: 1; font-size: 13.5px; }
+.topbar-search input::placeholder { color: var(--text-dim); }
+
+.topbar-actions { display: flex; align-items: center; gap: 14px; }
+
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  transition: background var(--fast);
+}
+.icon-btn:hover { background: rgba(255,255,255,0.08); }
+.icon-btn svg { width: 17px; height: 17px; color: var(--text-muted); }
+.icon-btn .dot {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+}
+
+.page-content {
+  flex: 1;
+  padding: 28px 32px 60px;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 26px;
+  flex-wrap: wrap;
+}
+.page-header h1 {
+  font-size: 25px;
+  margin-bottom: 4px;
+}
+.page-header p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---- Generic empty / error / loading states ---- */
+.state-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-strong);
+  background: rgba(255,255,255,0.015);
+}
+.state-block .state-icon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 18px;
+  background: rgba(255,255,255,0.05);
+  color: var(--text-dim);
+}
+.state-block .state-icon svg { width: 24px; height: 24px; }
+.state-block.is-error .state-icon { background: rgba(255,82,82,0.1); color: var(--error); }
+.state-block h3 { font-size: 16.5px; margin-bottom: 6px; }
+.state-block p { color: var(--text-muted); font-size: 13.5px; max-width: 320px; margin-bottom: 18px; }
+
+.loading-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 24px;
+  gap: 14px;
+  color: var(--text-dim);
+  font-size: 13.5px;
+}
+.loading-block .ring {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+/* ---- Skeleton shimmer (loading placeholders) ---- */
+.skeleton {
+  background: linear-gradient(100deg, rgba(255,255,255,0.04) 30%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--radius-md);
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (max-width: 1080px) {
+  .topbar-search { width: 220px; }
+}
+
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar {
+    position: fixed;
+    left: 0; top: 0;
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform var(--base-speed);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .mobile-nav-toggle { display: flex; }
+  .topbar { padding: 16px 20px 16px 68px; }
+  .page-content { padding: 22px 20px 50px; }
+  .topbar-search { display: none; }
+}
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 45;
+}
+.sidebar-backdrop.show { display: block; }

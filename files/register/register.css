@@ -1,0 +1,104 @@
+/* ==========================================================================
+   REGISTER PAGE — extends the auth layout defined in login.css
+   (brand-panel / auth-panel / card-stack / form fields are shared)
+   ========================================================================== */
+
+.auth-card.register-card {
+  max-width: 440px;
+}
+
+.auth-card.register-card .field-group { margin-bottom: 16px; }
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* ---- Avatar upload ---- */
+.avatar-upload {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.avatar-preview {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px dashed var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  color: var(--text-dim);
+  position: relative;
+}
+.avatar-preview svg { width: 24px; height: 24px; }
+.avatar-preview img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+
+.avatar-upload-info { flex: 1; }
+.avatar-upload-info p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.avatar-upload-actions { display: flex; gap: 8px; }
+
+.btn-tiny {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  border-radius: var(--radius-sm);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.btn-tiny:hover { background: rgba(255,255,255,0.09); color: var(--text); }
+.btn-tiny.danger:hover { color: var(--error); border-color: rgba(255,82,82,0.4); }
+
+/* ---- Password strength meter ---- */
+.strength-meter {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  margin-bottom: 2px;
+}
+.strength-meter .bar {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  transition: background var(--fast);
+}
+.strength-meter.weak .bar:nth-child(1) { background: var(--error); }
+.strength-meter.medium .bar:nth-child(1),
+.strength-meter.medium .bar:nth-child(2) { background: var(--warning); }
+.strength-meter.strong .bar:nth-child(1),
+.strength-meter.strong .bar:nth-child(2),
+.strength-meter.strong .bar:nth-child(3) { background: var(--success); }
+
+.strength-label {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-bottom: 4px;
+  display: block;
+  min-height: 14px;
+}
+
+/* ---- Terms checkbox ---- */
+.terms-row { margin-bottom: 22px; }
+.terms-row .checkbox-control { align-items: flex-start; }
+.terms-row .box { margin-top: 1px; }
+.terms-row a { color: var(--secondary); font-weight: 600; }
+.terms-row a:hover { text-decoration: underline; }
+
+@media (max-width: 480px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+}

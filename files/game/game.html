@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oyun otağı — UNO Arena</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="../base.css" />
+  <link rel="stylesheet" href="../game/game.css" />
+</head>
+<body class="game-page">
+
+  <!-- Top: opponents -->
+  <header class="game-topbar">
+    <button class="exit-game-btn" id="exitGameBtn" aria-label="Oyundan çıx">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="opponents-strip" id="opponentsStrip">
+      <!-- Populated by game.js -->
+    </div>
+
+    <div style="width:38px;"></div>
+  </header>
+
+  <!-- Center: table -->
+  <main class="game-table">
+    <div class="turn-indicator" id="turnIndicator">
+      <span class="color-dot" id="currentColorDot" style="background:var(--uno-blue); color:var(--uno-blue);"></span>
+      Növbə: <strong id="currentTurnName">NərminQ</strong>
+    </div>
+
+    <div class="piles-row">
+      <div class="pile-wrap">
+        <span class="pile-label">Dəstə</span>
+        <div class="uno-card-face draw-pile" id="drawPileBtn">
+          <span class="glyph">UNO</span>
+          <span class="pile-count" id="drawPileCount">68</span>
+        </div>
+      </div>
+
+      <div class="pile-wrap discard-pile">
+        <span class="pile-label">Tullanan kart</span>
+        <div class="uno-card-face cc-blue" id="discardTopCard">
+          <span class="glyph">7</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom: your hand -->
+  <section class="hand-area">
+    <div class="you-label"><span class="turn-dot"></span> Sənin kartların</div>
+    <div class="hand" id="playerHand">
+      <!-- Populated by game.js -->
+    </div>
+  </section>
+
+  <!-- Right: side panel -->
+  <aside class="side-panel">
+    <div class="timer-block">
+      <div class="timer-row">
+        <span>Növbə vaxtı</span>
+        <span class="time-left" id="timeLeft">15s</span>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="timerFill" style="width:100%;"></div></div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn-uno" id="unoBtn">UNO!</button>
+      <button class="btn-draw" id="drawCardBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Kart çək
+      </button>
+    </div>
+
+    <div class="panel-tabs">
+      <button class="panel-tab active" data-tab="events">Hadisələr</button>
+      <button class="panel-tab" data-tab="chat">Söhbət</button>
+    </div>
+
+    <div class="panel-body" id="eventsBody">
+      <!-- Populated by game.js -->
+    </div>
+
+    <div class="panel-body hidden" id="chatBody"></div>
+    <div class="chat-tab-input hidden" id="chatTabInput">
+      <input type="text" id="gameChatInput" placeholder="Mesaj yaz..." maxlength="160" />
+      <button id="gameChatSendBtn" aria-label="Göndər">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wild card color picker -->
+  <div class="color-picker-overlay" id="colorPickerOverlay">
+    <div class="color-picker-card">
+      <h3>Yeni rəng seç</h3>
+      <div class="color-options">
+        <button style="background:var(--uno-red);" data-color="red" aria-label="Qırmızı"></button>
+        <button style="background:var(--uno-yellow);" data-color="yellow" aria-label="Sarı"></button>
+        <button style="background:var(--uno-green);" data-color="green" aria-label="Yaşıl"></button>
+        <button style="background:var(--uno-blue);" data-color="blue" aria-label="Mavi"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Win celebration -->
+  <div class="win-overlay" id="winOverlay">
+    <div id="confettiLayer"></div>
+    <div class="win-card">
+      <div class="win-trophy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1 4 4 0 0 0 4 4M17 6h3a1 1 0 0 1 1 1 4 4 0 0 1-4 4"/></svg>
+      </div>
+      <h2 id="winTitle">Sən qazandın!</h2>
+      <p class="win-sub">Əla oyun oldu — reytinqin yüksəldi.</p>
+      <div class="win-stats">
+        <div><strong>+28</strong><span>RP</span></div>
+        <div><strong>00:47</strong><span>Müddət</span></div>
+        <div><strong>14</strong><span>Atılan kart</span></div>
+      </div>
+      <div class="win-actions">
+        <button class="btn btn-ghost" id="backToLobbyBtn">Lobbiyə qayıt</button>
+        <button class="btn btn-primary" id="playAgainBtn">Yenidən oyna</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game/game.js"></script>
+</body>
+</html>
